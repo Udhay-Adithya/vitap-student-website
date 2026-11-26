@@ -1,0 +1,50 @@
+# VITAP Student
+
+> VITAP Student is an independent, open source Android and iOS app for VIT-AP University students. It signs in to VTOP with the student's own credentials and shows attendance, timetable, marks, grades, outings, digital assignments, course materials, the academic calendar, exam schedules, weather, and a curated For You feed. Academic data is stored on the device, analytics are coarse and optional, and the app is not affiliated with VIT-AP University.
+
+## Features
+
+- Attendance: subject-wise and day-wise attendance, including capstone and SDP.
+- Timetable: daily and weekly class schedule with locally scheduled reminders.
+- Marks and grades: internal marks, grade history, credits, CGPA, and an optional external calculator.
+- Outings: general and weekend outing forms and submitted requests.
+- Digital assignments: upload, update, and download assignment files.
+- Academic calendar: holidays, exam days, instructional days, and named events.
+- Course materials: course pages with material and syllabus downloads.
+- Exam schedule: dates, times, venues, and optional reminders.
+- Faculty directory and mentor details.
+- Payments and payment receipts.
+- Biometric attendance logs.
+- Campus weather from Open-Meteo.
+- For You feed of student tools, events, and resources.
+- VTOP portal access from inside the app.
+- Light, dark, AMOLED, and colour themes with adjustable font scale.
+
+## Privacy summary
+
+- VTOP credentials are stored on the device with flutter_secure_storage, using the iOS Keychain or Android Keystore-backed encryption.
+- Academic data is stored on the device in ObjectBox. The developer does not run a server that stores student academic records.
+- VTOP requests go directly from the device to vtop.vitap.ac.in using the student's own credentials.
+- Firebase Analytics receives anonymous usage events, screen views, and scrubbed error reports. The only student attributes are joining year and branch from the first five characters of the registration number; unique digits are discarded on device. No user ID, name, registration number, password, or academic record is sent.
+- Analytics can be turned off in Account, Settings, Usage Analytics.
+- Notifications and reminders are scheduled locally on the device.
+- Logging out clears local academic data, saved credentials, scheduled notifications, and the analytics identity.
+
+## Links
+
+- Website: https://vitap.udhay-adithya.me
+- Features: https://vitap.udhay-adithya.me/features
+- Privacy policy: https://vitap.udhay-adithya.me/privacy
+- Terms of use: https://vitap.udhay-adithya.me/terms
+- Google Play: https://play.google.com/store/apps/details?id=com.udhay.vitapstudentapp
+- App Store: https://apps.apple.com/in/app/vitap-student/id6748966515
+- Source code: https://github.com/Udhay-Adithya/vitap_student_app
+- Issues: https://github.com/Udhay-Adithya/vitap_student_app/issues
+- License: https://www.gnu.org/licenses/gpl-3.0.html
+- Author: https://udhay-adithya.me
+
+## Notes
+
+- The app is not affiliated with, endorsed by, or operated by VIT-AP University.
+- VTOP may require an OTP for a new session. The OTP is sent by VTOP to the student's registered university email, and the app cannot skip it.
+- The source code is licensed under GPL-3.0-only, with additional section 7 terms for attribution, naming, and icon use.
