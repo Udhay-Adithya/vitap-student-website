@@ -7,6 +7,7 @@ import {
   BookOpen,
   Bug,
   CalendarClock,
+  Clock,
   Check,
   CloudSun,
   Code2,
@@ -17,6 +18,7 @@ import {
   KeyRound,
   Landmark,
   LogOut,
+  MapPin,
   Palette,
   ShieldCheck,
   Sparkles,
@@ -40,39 +42,41 @@ const SHOTS = {
     src: "/screenshots/home.webp",
     alt: "VITAP Student home screen with the class happening now, weather and quick access",
     width: 640,
-    height: 1274,
+    height: 1386,
   },
   timetable: {
     src: "/screenshots/timetable.webp",
     alt: "Timetable screen listing the day's classes with times, rooms and faculty",
     width: 640,
-    height: 1341,
+    height: 1386,
   },
   attendance: {
     src: "/screenshots/attendance.webp",
     alt: "Attendance screen with a percentage for every theory course",
     width: 640,
-    height: 1340,
+    height: 1386,
   },
   exams: {
     src: "/screenshots/exams.webp",
     alt: "Exam schedule screen with date, time, venue and seat for each exam",
     width: 640,
-    height: 1339,
+    height: 1386,
   },
   outing: {
     src: "/screenshots/outing.webp",
     alt: "Weekend outing form with place, time slot and outing date",
     width: 640,
-    height: 1342,
+    height: 1386,
   },
   account: {
     src: "/screenshots/account.webp",
     alt: "Account screen showing CGPA, credits and the semester switcher",
     width: 640,
-    height: 1342,
+    height: 1386,
   },
 } satisfies Record<string, Shot>;
+
+type ChipSpec = { content: ReactNode; className: string; tilt?: string };
 
 type Feature = {
   id: string;
@@ -82,7 +86,7 @@ type Feature = {
   points: string[];
   shot: Shot;
   card: string;
-  chip: { label: string; className: string };
+  chips: ChipSpec[];
 };
 
 const FEATURES: Feature[] = [
@@ -98,7 +102,28 @@ const FEATURES: Feature[] = [
     ],
     shot: SHOTS.attendance,
     card: "bg-[#FBD3E3] dark:bg-[#3b2430]",
-    chip: { label: "93% Algorithms", className: "bg-white" },
+    chips: [
+      {
+        content: <span className="text-2xl font-black">93%</span>,
+        className:
+          "flex flex-col items-center justify-center rounded-full text-center leading-none right-5 top-6 h-[4.5rem] w-[4.5rem] bg-[#FFE97A]",
+        tilt: "-8deg",
+      },
+      {
+        content: "Theory · Lab",
+        className: "rounded-full px-3.5 py-1.5 left-4 top-28 bg-white",
+        tilt: "-4deg",
+      },
+      {
+        content: (
+          <span>
+            <span className="text-red-600">74%</span> Machine Learning
+          </span>
+        ),
+        className: "rounded-2xl px-3.5 py-2.5 bottom-8 right-5 bg-white",
+        tilt: "3deg",
+      },
+    ],
   },
   {
     id: "timetable",
@@ -112,7 +137,29 @@ const FEATURES: Feature[] = [
     ],
     shot: SHOTS.timetable,
     card: "bg-[#CDEFD8] dark:bg-[#1f3327]",
-    chip: { label: "Next: 10:00 AM", className: "bg-[#FFE97A]" },
+    chips: [
+      {
+        content: "5 classes today",
+        className: "rounded-full px-3.5 py-1.5 right-5 top-6 bg-[#FFE97A]",
+        tilt: "5deg",
+      },
+      {
+        content: (
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4" />
+            10:00 AM · AB2-108
+          </span>
+        ),
+        className: "rounded-2xl px-3.5 py-2.5 bottom-10 left-4 bg-white",
+        tilt: "-3deg",
+      },
+      {
+        content: <MapPin className="h-6 w-6" />,
+        className:
+          "flex flex-col items-center justify-center rounded-full text-center leading-none bottom-28 right-6 h-14 w-14 bg-[#FBD3E3]",
+        tilt: "8deg",
+      },
+    ],
   },
   {
     id: "exams",
@@ -126,7 +173,33 @@ const FEATURES: Feature[] = [
     ],
     shot: SHOTS.exams,
     card: "bg-[#DCD5FB] dark:bg-[#29243d]",
-    chip: { label: "Seat R1C7", className: "bg-white" },
+    chips: [
+      {
+        content: "CAT-1",
+        className: "rounded-full px-3.5 py-1.5 left-5 top-8 bg-white",
+        tilt: "-5deg",
+      },
+      {
+        content: (
+          <span className="flex flex-col leading-tight">
+            <span className="text-[10px] uppercase tracking-widest">Seat</span>
+            <span className="text-xl font-black">R1C7</span>
+          </span>
+        ),
+        className: "rounded-xl px-3 py-2 right-5 top-20 bg-[#FFE97A]",
+        tilt: "6deg",
+      },
+      {
+        content: (
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4" />
+            Reporting 01:30 PM
+          </span>
+        ),
+        className: "rounded-2xl px-3.5 py-2.5 bottom-8 left-5 bg-white",
+        tilt: "2deg",
+      },
+    ],
   },
   {
     id: "outings",
@@ -140,7 +213,24 @@ const FEATURES: Feature[] = [
     ],
     shot: SHOTS.outing,
     card: "bg-[#CFE6FB] dark:bg-[#1f2c3b]",
-    chip: { label: "Applied", className: "bg-[#CDEFD8]" },
+    chips: [
+      {
+        content: "Weekend",
+        className: "rounded-full px-3.5 py-1.5 right-5 top-7 bg-white",
+        tilt: "4deg",
+      },
+      {
+        content: "9:30 AM to 3:30 PM",
+        className: "rounded-2xl px-3.5 py-2.5 left-4 top-36 bg-[#FFE97A]",
+        tilt: "-4deg",
+      },
+      {
+        content: <Check className="h-7 w-7" strokeWidth={3} />,
+        className:
+          "flex flex-col items-center justify-center rounded-full text-center leading-none bottom-10 right-6 h-16 w-16 bg-[#CDEFD8]",
+        tilt: "-6deg",
+      },
+    ],
   },
   {
     id: "grades",
@@ -154,7 +244,39 @@ const FEATURES: Feature[] = [
     ],
     shot: SHOTS.account,
     card: "bg-[#FFF1A6] dark:bg-[#3a3418]",
-    chip: { label: "9.22 CGPA", className: "bg-[#FBD3E3]" },
+    chips: [
+      {
+        content: (
+          <>
+            <span className="text-2xl font-black">9.22</span>
+            <span className="mt-1 text-[10px] uppercase tracking-widest">
+              CGPA
+            </span>
+          </>
+        ),
+        className:
+          "flex flex-col items-center justify-center rounded-full text-center leading-none left-4 top-10 h-20 w-20 bg-[#FBD3E3]",
+        tilt: "-10deg",
+      },
+      {
+        content: (
+          <>
+            <span className="text-xl font-black">160</span>
+            <span className="mt-0.5 text-[10px] uppercase tracking-widest">
+              credits
+            </span>
+          </>
+        ),
+        className:
+          "flex flex-col items-center justify-center rounded-full text-center leading-none right-5 top-24 h-[4.5rem] w-[4.5rem] bg-[#FFE97A]",
+        tilt: "8deg",
+      },
+      {
+        content: "Grade history",
+        className: "rounded-full px-3.5 py-1.5 bottom-9 right-6 bg-white",
+        tilt: "-3deg",
+      },
+    ],
   },
 ];
 
@@ -293,6 +415,8 @@ function SectionHeading({
   );
 }
 
+/** A screenshot inside an iPhone-style body. Sizes are percentages of the
+ *  width, so the frame scales with whatever width its parent gives it. */
 function Phone({
   shot,
   className = "",
@@ -304,16 +428,45 @@ function Phone({
   sizes: string;
   priority?: boolean;
 }) {
+  const button = "absolute w-[1.5%] min-w-[3px] bg-zinc-800";
   return (
-    <Image
-      src={shot.src}
-      alt={shot.alt}
-      width={shot.width}
-      height={shot.height}
-      sizes={sizes}
-      priority={priority}
-      className={`h-auto w-full select-none drop-shadow-[0_24px_30px_rgba(0,0,0,0.18)] ${className}`}
-    />
+    <div className={`relative select-none ${className}`}>
+      <span
+        aria-hidden="true"
+        className={`${button} -left-[1.2%] top-[17%] h-[5%] rounded-l-sm`}
+      />
+      <span
+        aria-hidden="true"
+        className={`${button} -left-[1.2%] top-[25%] h-[9%] rounded-l-sm`}
+      />
+      <span
+        aria-hidden="true"
+        className={`${button} -left-[1.2%] top-[36%] h-[9%] rounded-l-sm`}
+      />
+      <span
+        aria-hidden="true"
+        className={`${button} -right-[1.2%] top-[28%] h-[13%] rounded-r-sm`}
+      />
+      <div
+        className="border-2 border-black bg-zinc-900 p-[3.6%] shadow-[0_28px_40px_-18px_rgba(0,0,0,0.45)] dark:border-zinc-600"
+        style={{ borderRadius: "15% / 7%" }}
+      >
+        <div
+          className="overflow-hidden bg-black"
+          style={{ borderRadius: "12% / 5.6%" }}
+        >
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            sizes={sizes}
+            priority={priority}
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -330,7 +483,7 @@ function Chip({
     <div
       aria-hidden="true"
       style={{ ["--tilt" as string]: tilt }}
-      className={`${className} rounded-2xl border-2 border-black px-3 py-2 text-xs font-bold text-black shadow-[3px_3px_0_#000] sm:text-sm`}
+      className={`${className} border-2 border-black text-xs font-bold text-black shadow-[3px_3px_0_#000] sm:text-sm`}
     >
       {children}
     </div>
@@ -344,8 +497,7 @@ export default function HomePage() {
       <section className="px-3 pt-24 sm:px-5 sm:pt-28">
         <div className="dot-grid relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border-2 border-black bg-[#F3EA8C] shadow-[6px_6px_0_#000] sm:rounded-[2.75rem] dark:border-zinc-700 dark:bg-[#2b2a12]">
           <div className="relative z-10 mx-auto max-w-3xl px-5 pt-12 text-center sm:px-8 sm:pt-16 motion-enter">
-            <Eyebrow>Independent · Open source · Free</Eyebrow>
-            <h1 className="mt-6 text-balance text-[2.5rem] font-black leading-[1.02] tracking-tight text-black sm:text-6xl lg:text-7xl dark:text-white">
+            <h1 className="text-balance text-[2.5rem] font-black leading-[1.02] tracking-tight text-black sm:text-6xl lg:text-7xl dark:text-white">
               Your VIT-AP day,
               <br className="hidden sm:block" /> all in one app
             </h1>
@@ -388,14 +540,16 @@ export default function HomePage() {
               </div>
             </div>
 
+            {/* Chips echo what the phones show. Only the first two appear on
+                phones, where a single straight screenshot is shown. */}
             <Chip
-              className="float-slow absolute left-[4%] top-2 z-20 bg-[#FBD3E3] sm:left-[14%] sm:top-6"
+              className="float-slow absolute left-[3%] top-2 z-20 rounded-full px-3.5 py-1.5 bg-[#FBD3E3] sm:left-[14%] sm:top-4"
               tilt="-6deg"
             >
               93% attendance
             </Chip>
             <Chip
-              className="float-slower absolute right-[4%] top-14 z-20 bg-white sm:right-[13%] sm:top-16"
+              className="float-slower absolute right-[3%] top-14 z-20 rounded-2xl px-3.5 py-2.5 bg-white sm:right-[13%] sm:top-10"
               tilt="5deg"
             >
               <span className="flex items-center gap-1.5">
@@ -404,12 +558,46 @@ export default function HomePage() {
               </span>
             </Chip>
             <Chip
-              className="float-slower absolute bottom-16 right-[6%] z-20 hidden bg-[#CDEFD8] md:block lg:right-[24%]"
+              className="float-slower absolute left-[2%] top-36 z-20 hidden h-[4.5rem] w-[4.5rem] flex flex-col items-center justify-center rounded-full text-center leading-none bg-[#CFE6FB] md:flex lg:left-[6%]"
+              tilt="-10deg"
+            >
+              <CloudSun className="h-5 w-5" />
+              <span className="mt-1 text-base font-black">28°</span>
+            </Chip>
+            <Chip
+              className="float-slow absolute right-[1%] top-40 z-20 hidden w-52 rounded-2xl px-3.5 py-2.5 bg-[#FFE97A] lg:block xl:right-[4%]"
+              tilt="4deg"
+            >
+              <span className="flex items-center justify-between text-[10px] uppercase tracking-widest">
+                CSE3302 · Theory
+                <span className="rounded-full bg-black px-1.5 py-0.5 text-[9px] text-[#FFE97A]">
+                  Now
+                </span>
+              </span>
+              <span className="mt-1 block text-base font-black">
+                Database Systems
+              </span>
+              <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-black/15">
+                <span className="block h-full w-2/5 rounded-full bg-black" />
+              </span>
+              <span className="mt-1 block text-[11px]">22m left</span>
+            </Chip>
+            <Chip
+              className="float-slower absolute bottom-16 right-[5%] z-20 hidden rounded-full px-3.5 py-1.5 bg-[#CDEFD8] md:block lg:right-[25%]"
               tilt="4deg"
             >
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4" />
+                <Check className="h-4 w-4" strokeWidth={3} />
                 Outing applied
+              </span>
+            </Chip>
+            <Chip
+              className="float-slow absolute bottom-24 left-[5%] z-20 hidden h-20 w-20 flex flex-col items-center justify-center rounded-full text-center leading-none bg-[#DCD5FB] lg:flex lg:left-[24%]"
+              tilt="9deg"
+            >
+              <span className="text-2xl font-black">5</span>
+              <span className="mt-1 text-[10px] uppercase tracking-widest">
+                classes
               </span>
             </Chip>
           </div>
@@ -492,12 +680,15 @@ export default function HomePage() {
                       <div className="relative w-[230px] sm:w-[260px]">
                         <Phone shot={feature.shot} sizes="260px" />
                       </div>
-                      <Chip
-                        className={`float-slow absolute right-4 top-6 sm:right-6 ${feature.chip.className}`}
-                        tilt="4deg"
-                      >
-                        {feature.chip.label}
-                      </Chip>
+                      {feature.chips.map((chip, i) => (
+                        <Chip
+                          key={i}
+                          className={`${i % 2 ? "float-slower" : "float-slow"} absolute z-10 ${chip.className}`}
+                          tilt={chip.tilt}
+                        >
+                          {chip.content}
+                        </Chip>
+                      ))}
                     </div>
                   </div>
                 </article>
