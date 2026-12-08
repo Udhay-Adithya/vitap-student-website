@@ -143,7 +143,7 @@ const structuredData = {
       license: LICENSE_URL,
       author: { "@id": `${SITE_URL}/#author` },
       publisher: { "@id": `${SITE_URL}/#author` },
-      screenshot: `${SITE_URL}/home.png`,
+      screenshot: `${SITE_URL}/screenshots/home.webp`,
     },
   ],
 }
