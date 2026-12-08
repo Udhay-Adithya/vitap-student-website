@@ -29,14 +29,14 @@ export default function Navigation() {
   const isDark = mounted && resolvedTheme === "dark"
 
   return (
-    <nav className="fixed z-50 w-full border-b-2 border-black bg-yellow-300 dark:border-yellow-300 dark:bg-zinc-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
+    <nav className="fixed inset-x-0 top-3 z-50 px-3 sm:px-5">
+      <div className="mx-auto max-w-7xl rounded-full border-2 border-black bg-[#fffdf3]/90 px-3 shadow-[4px_4px_0_#000] backdrop-blur-md sm:px-5 dark:border-zinc-700 dark:bg-zinc-900/90">
+        <div className="flex h-14 items-center justify-between gap-3">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-3 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-yellow-300"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0_#000] dark:border-yellow-300 dark:bg-zinc-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-white dark:border-zinc-600 dark:bg-zinc-800">
               <img
                 src="/app_icon.png"
                 alt=""
@@ -45,7 +45,7 @@ export default function Navigation() {
                 className="h-7 w-7 object-contain"
               />
             </span>
-            <span className="truncate text-lg font-black uppercase tracking-tight text-black sm:text-xl dark:text-yellow-300">
+            <span className="truncate text-lg font-black tracking-tight text-black sm:text-xl dark:text-white">
               VITAP Student
             </span>
           </Link>
@@ -57,10 +57,10 @@ export default function Navigation() {
                 <Link
                   key={href}
                   href={href}
-                  className={`px-3 py-2 text-sm font-bold uppercase tracking-wide focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-yellow-300 ${
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-bold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-yellow-300 ${
                     active
-                      ? "border-2 border-black bg-black text-yellow-300 dark:border-yellow-300 dark:bg-yellow-300 dark:text-black"
-                      : "border-2 border-transparent text-black hover:border-black hover:bg-black hover:text-yellow-300 dark:text-yellow-300 dark:hover:border-yellow-300 dark:hover:bg-yellow-300 dark:hover:text-black"
+                      ? "bg-black text-white dark:bg-white dark:text-black"
+                      : "text-black hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/10"
                   }`}
                 >
                   {label}
@@ -129,17 +129,17 @@ export default function Navigation() {
       </div>
 
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t-2 border-black bg-yellow-300 px-4 py-4 dark:border-yellow-300 dark:bg-zinc-900 lg:hidden">
+        <div id="mobile-menu" className="mx-auto mt-2 max-h-[calc(100vh-6rem)] max-w-7xl overflow-y-auto rounded-3xl border-2 border-black bg-[#fffdf3] px-3 py-3 shadow-[4px_4px_0_#000] dark:border-zinc-700 dark:bg-zinc-900 lg:hidden">
           <div className="space-y-1">
             {[{ href: "/", label: "Home" }, ...LINKS].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block border-2 px-4 py-2 text-sm font-bold uppercase tracking-wide focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-yellow-300 ${
+                className={`block rounded-2xl border-2 px-4 py-2.5 text-sm font-bold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-yellow-300 ${
                   isActive(href)
-                    ? "border-black bg-black text-yellow-300 dark:border-yellow-300 dark:bg-yellow-300 dark:text-black"
-                    : "border-transparent text-black hover:border-black hover:bg-black hover:text-yellow-300 dark:text-yellow-300 dark:hover:border-yellow-300 dark:hover:bg-yellow-300 dark:hover:text-black"
+                    ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-transparent text-black hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/10"
                 }`}
               >
                 {label}
@@ -150,7 +150,7 @@ export default function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 border-2 border-transparent px-4 py-2 text-sm font-bold uppercase tracking-wide text-black hover:border-black hover:bg-black hover:text-yellow-300 dark:text-yellow-300 dark:hover:border-yellow-300 dark:hover:bg-yellow-300 dark:hover:text-black"
+              className="flex items-center gap-2 rounded-2xl border-2 border-transparent px-4 py-2.5 text-sm font-bold text-black hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/10"
             >
               <Bug className="h-4 w-4" aria-hidden="true" />
               Report an issue
@@ -160,7 +160,7 @@ export default function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="block border-2 border-transparent px-4 py-2 text-sm font-bold uppercase tracking-wide text-black hover:border-black hover:bg-black hover:text-yellow-300 dark:text-yellow-300 dark:hover:border-yellow-300 dark:hover:bg-yellow-300 dark:hover:text-black"
+              className="block rounded-2xl border-2 border-transparent px-4 py-2.5 text-sm font-bold text-black hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/10"
             >
               GitHub repository
             </a>

@@ -57,10 +57,10 @@ const config: Config = {
         },
       },
       borderRadius: {
-        lg: "0px",
-        md: "0px",
-        sm: "0px",
-        DEFAULT: "0px",
+        lg: "1.25rem",
+        md: "1rem",
+        sm: "0.75rem",
+        DEFAULT: "1rem",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-in-out",
