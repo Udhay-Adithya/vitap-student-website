@@ -1,0 +1,118 @@
+# VITAP Student
+
+> VITAP Student is an independent, open source Android and iOS app for VIT-AP University students. It signs in to VTOP with the student's own credentials and shows attendance, timetable, marks, grades, outings, digital assignments, course materials, the academic calendar, exam schedules, weather, and a curated For You feed. Academic data is stored on the device, analytics are coarse and optional, and the app is not affiliated with VIT-AP University.
+
+## About the app
+
+VITAP Student is built by Udhay Adithya J, a student, with contributions from the open source community. The app is a client for VTOP, the university portal students already use. It does not create a VTOP account and cannot change university records. It signs in with the student's own credentials from the device, fetches the pages the student can already see, and stores the result locally.
+
+The app is available on Android through Google Play and on iPhone through the App Store. It is free to download and use, with no ads, subscriptions, or in-app purchases. Donations are optional and unlock nothing.
+
+## Features
+
+### Academics
+
+- Attendance: subject-wise and day-wise attendance, including capstone and SDP attendance.
+- Timetable: today and the rest of the week, sorted by time. Class reminders can be scheduled on the device.
+- Marks and grades: internal marks by course, grade history, credits, and CGPA.
+- Exam schedule: exam dates, times, venues, course codes, and optional reminders.
+- Academic calendar: holidays, exam days, instructional days, and named events for the semester.
+- Outings: general and weekend outing forms and submitted requests.
+
+### Coursework
+
+- Course materials: course pages with material and syllabus downloads.
+- Digital assignments: upload, update, and download assignment files, with progress notifications.
+- Faculty directory: search the faculty list and open a profile for contact details.
+- Payments: pending payments and payment receipts.
+- Biometric attendance: punch logs grouped by date.
+- Mentor details: mentor and proctor details from the profile.
+
+### Campus and daily use
+
+- Weather: campus forecast from Open-Meteo using fixed coordinates, with no location permission.
+- For You: a curated feed of student tools, events, and resources, cached for fast opens.
+- Announcements: campus notices from the project's announcement feed.
+- VTOP portal: open the full portal already signed in when the app does not cover a task.
+- Reminders: class and exam notifications scheduled locally with adjustable lead times.
+- Themes: light, dark, AMOLED, and a set of colour themes, with adjustable font scale.
+
+## How sign-in works
+
+The app signs in to VTOP from the device with the student's own username and password. VTOP may require an OTP for a new session. The OTP is sent by VTOP to the student's registered university email. The app cannot skip this check, and it does not see the email delivery itself. Once verified, the app continues with the request and uses the session until VTOP expires it.
+
+## Privacy summary
+
+- VTOP credentials are stored on the device with flutter_secure_storage, using the iOS Keychain or Android Keystore-backed encryption. They are not sent to a developer server.
+- Academic data is stored on the device in an ObjectBox database. The developer does not run a server that stores student academic records.
+- VTOP requests go directly from the device to vtop.vitap.ac.in using the student's own credentials.
+- Firebase Analytics receives anonymous usage events, screen views, and handled error reports. Error text is scrubbed of URLs, email addresses, and long digit runs before it is sent. The only student attributes are joining year and branch from the first five characters of the registration number; unique digits are discarded on device. No Firebase user ID is set, and no name, registration number, password, or academic record is sent.
+- Analytics can be turned off in Account, Settings, Usage Analytics. Turning it off stops collection and resets the analytics data stored on the device.
+- The weather card requests a forecast from Open-Meteo using fixed campus coordinates. No location permission is requested.
+- The changelog and announcements are read from raw.githubusercontent.com. The request does not include account data.
+- The For You feed is loaded from a Cloudflare-hosted API. The request does not include VTOP credentials or academic data. Submissions send what the student types and are reviewed before appearing.
+- The optional CGPA calculator opens an external site. The app puts the grade history, compressed and encoded, into the link, so that site receives it when the link opens.
+- Notifications and reminders are scheduled locally on the device. No push notification server is used.
+- Logging out clears local academic data, saved credentials, scheduled notifications, and the analytics identity.
+
+## FAQ
+
+### Is this an official VIT-AP app?
+
+No. VITAP Student is built and maintained independently by Udhay Adithya J, a student. It is not affiliated with, endorsed by, or operated by VIT-AP University or the VTOP team.
+
+### Is my VTOP password safe?
+
+The username and password are stored only on the phone, in the iOS Keychain or Android Keystore-backed secure storage, and are used to sign in to VTOP from the device. The app does not send them to a developer server, and the source code is public.
+
+### Does it cost anything?
+
+No. The app is free on both stores. There are no ads, subscriptions, or in-app purchases. Donations are optional and unlock nothing.
+
+### Which platforms are supported?
+
+Android through Google Play and iPhone through the App Store. Both versions are built from the same Flutter codebase, with small platform differences such as how downloaded files are saved.
+
+### Is it open source?
+
+Yes. The source code is on GitHub under GPL-3.0-only, with additional section 7 terms for attribution and naming.
+
+### Why does VTOP ask for an OTP?
+
+VIT-AP enabled two-step verification on VTOP itself, so any sign-in has to pass it. The app cannot skip the check. VTOP sends the OTP to the registered university email, and the app asks for it when it needs a fresh VTOP session.
+
+### What data does the app collect?
+
+Academic data stays on the phone. Firebase Analytics receives anonymous usage events, screen views, and scrubbed error reports, plus joining year and branch derived from the registration number prefix. There is no user ID, name, registration number, password, or academic record in analytics. The switch is in Account, Settings, Usage Analytics.
+
+### What happens when I log out?
+
+Logging out deletes the academic data stored on the phone, removes saved credentials from secure storage, cancels scheduled notifications, and clears the analytics identity. Uninstalling the app removes its local data as well.
+
+## Technical details
+
+- Built with Flutter and Dart.
+- VTOP requests go through a Rust client connected with flutter_rust_bridge.
+- Local domain data is stored in ObjectBox.
+- Credentials use flutter_secure_storage, backed by the iOS Keychain and Android Keystore.
+- Weather comes from Open-Meteo with fixed coordinates for the VIT-AP campus.
+- The Android app requests internet, network state, notification, exact alarm, vibration, and boot completed permissions. It does not request location.
+
+## Links
+
+- Website: https://vitap.udhay-adithya.me
+- Features: https://vitap.udhay-adithya.me/features
+- Privacy policy: https://vitap.udhay-adithya.me/privacy
+- Terms of use: https://vitap.udhay-adithya.me/terms
+- Google Play: https://play.google.com/store/apps/details?id=com.udhay.vitapstudentapp
+- App Store: https://apps.apple.com/in/app/vitap-student/id6748966515
+- Source code: https://github.com/Udhay-Adithya/vitap_student_app
+- Issues: https://github.com/Udhay-Adithya/vitap_student_app/issues
+- License: https://www.gnu.org/licenses/gpl-3.0.html
+- Author: https://udhay-adithya.me
+
+## Notes
+
+- The app is not affiliated with, endorsed by, or operated by VIT-AP University.
+- VIT-AP and VTOP are the university's names, not this project's.
+- The source code is licensed under GPL-3.0-only, with additional section 7 terms for attribution, naming, and icon use.

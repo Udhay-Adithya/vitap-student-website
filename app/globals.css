@@ -6,17 +6,29 @@
    NEO-BRUTALISM DESIGN SYSTEM
    ======================================== */
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  font-family: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background-color: #fffef0;
-  color: #000000;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #ffe500;
 }
 
 /* Neo-Brutalist Button Styles */
 .btn-primary {
-  @apply bg-yellow-300 text-black px-6 py-3 font-bold border-2 border-black inline-flex items-center;
+  @apply rounded-full bg-yellow-300 text-black px-6 py-3 font-bold border-2 border-black inline-flex items-center;
   box-shadow: 4px 4px 0px #000000;
-  transition: all 0.1s ease;
+  transition: transform 120ms ease-out;
 }
 
 .btn-primary:hover {
@@ -30,9 +42,9 @@ body {
 }
 
 .btn-primary-large {
-  @apply bg-yellow-300 text-black px-8 py-4 text-lg font-bold border-2 border-black inline-flex items-center justify-center;
+  @apply rounded-full bg-yellow-300 text-black px-8 py-4 text-lg font-bold border-2 border-black inline-flex items-center justify-center;
   box-shadow: 4px 4px 0px #000000;
-  transition: all 0.1s ease;
+  transition: transform 120ms ease-out;
 }
 
 .btn-primary-large:hover {
@@ -46,9 +58,9 @@ body {
 }
 
 .btn-secondary {
-  @apply bg-white text-black px-6 py-3 font-bold border-2 border-black inline-flex items-center;
+  @apply rounded-full bg-white text-black px-6 py-3 font-bold border-2 border-black inline-flex items-center;
   box-shadow: 4px 4px 0px #000000;
-  transition: all 0.1s ease;
+  transition: transform 120ms ease-out;
 }
 
 .btn-secondary:hover {
@@ -63,9 +75,9 @@ body {
 }
 
 .btn-secondary-large {
-  @apply bg-white text-black px-8 py-4 text-lg font-bold border-2 border-black inline-flex items-center justify-center;
+  @apply rounded-full bg-white text-black px-8 py-4 text-lg font-bold border-2 border-black inline-flex items-center justify-center;
   box-shadow: 4px 4px 0px #000000;
-  transition: all 0.1s ease;
+  transition: transform 120ms ease-out;
 }
 
 .btn-secondary-large:hover {
@@ -82,6 +94,7 @@ body {
 /* Neo-Brutalist Card */
 .nb-card {
   border: 2px solid #000000;
+  border-radius: 1.75rem;
   box-shadow: 4px 4px 0px #000000;
 }
 
@@ -92,22 +105,145 @@ body {
 
 /* Neo-Brutalist Badge */
 .nb-badge {
-  @apply inline-block px-3 py-1 text-xs font-bold border-2 border-black uppercase tracking-wider;
+  @apply rounded-full inline-block px-3 py-1 text-xs font-bold border-2 border-black uppercase tracking-wider;
 }
 
-/* Marquee animation */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
+/* Every outlined box gets soft corners. :where() keeps the specificity at zero,
+   so an explicit rounded-* utility on the element still wins. */
+:where([class~="border-2"][class~="border-black"]),
+:where([class~="border-[3px]"][class~="border-black"]) {
+  border-radius: 1rem;
+}
 
-  100% {
+/* Soft brutalist card: thick outline, offset shadow, large radius. */
+.soft-card {
+  border: 2px solid #000;
+  border-radius: 2rem;
+  box-shadow: 5px 5px 0 #000;
+}
+.dark .soft-card {
+  border-color: #3f3f46;
+  box-shadow: 5px 5px 0 #000;
+}
+.soft-lift {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+@media (hover: hover) {
+  .soft-lift:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 8px 8px 0 #000;
+  }
+}
+
+/* Faint dot grid used behind the hero and the closing call to action. */
+.dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.dark .dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+/* Infinite feature strip. The track holds the list twice, so -50% loops it. */
+@keyframes marquee {
+  to {
     transform: translateX(-50%);
   }
 }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
 
-.animate-marquee {
-  animation: marquee 20s linear infinite;
+/* Slow drift for decorative chips around the phones. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+.float-slower {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Sections rise in as they scroll into view, where the browser supports
+   scroll-driven animations. Elsewhere they are simply shown. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Entrance motion. Only opacity and transform are animated. */
+@keyframes nb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-enter {
+  animation: nb-rise 240ms ease-out both;
+}
+
+.motion-delay-1 {
+  animation-delay: 80ms;
+}
+
+.motion-delay-2 {
+  animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-enter,
+  .reveal,
+  .float-slow,
+  .float-slower,
+  .marquee-track {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer utilities {
@@ -154,7 +290,7 @@ body {
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0rem;
+    --radius: 1rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 0%;
     --sidebar-primary: 54 100% 57%;
